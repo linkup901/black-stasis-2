@@ -1,0 +1,59 @@
+@font-face { font-family: DIN; src: url(assets/D-DIN.ttf) format("truetype"); font-display: swap }
+@font-face { font-family: DIN; src: url(assets/D-DIN-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap }
+@font-face { font-family: Anton; src: url(assets/Anton-Regular.ttf) format("truetype"); font-display: swap }
+* { box-sizing: border-box }
+body { margin: 0; color: #f5f7fa; background: #080c12; font: 1rem/1.45 DIN, system-ui, sans-serif }
+a { color: inherit }
+a:focus-visible { outline: 3px solid #ee9b51; outline-offset: 5px }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .8rem clamp(1rem, 4vw, 4rem); background: #101721; border-bottom: 1px solid #374456 }
+nav strong { margin-right: auto }
+nav a { padding: .4rem .8rem; border: 1px solid #657387; text-decoration: none }
+nav a[aria-current] { color: #101721; background: #eef3fb }
+.hero { position: relative; display: grid; min-height: 82svh; min-height: max(540px, 85svh); padding: clamp(1.25rem, 6vw, 6rem); isolation: isolate; overflow: hidden }
+.hero img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; z-index: -2 }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1 }
+.hero h1 { margin: 0; font-size: clamp(2.4rem, 8.3vw, 9.5rem); line-height: .96; text-transform: uppercase; text-wrap: balance }
+.hero p { margin: 1.1rem 0 0; text-transform: uppercase; letter-spacing: .16em }
+.hero a { display: inline-block; margin-top: 1.5rem; border: 1px solid currentColor; padding: .65rem 1.1rem; text-decoration: none; font-weight: 700 }
+.hero a:hover { background: currentColor; box-shadow: inset 0 0 0 3rem #83868a38 }
+.prelude { text-align: center; align-content: center }
+.prelude img { object-position: 55% center }
+.prelude::before { background: linear-gradient(0deg,#070b10 1%,#080b1010 42%,#080b1015 75%,#080b1066) }
+.prelude h1 { text-shadow: 0 .1em .45em #040609; letter-spacing: .045em }
+.blue { align-content: end }
+.blue::before { background: linear-gradient(0deg,#080d1a 2%,transparent 72%) }
+.blue h1 { font-family: Anton, DIN, sans-serif; font-weight: 400; font-size: clamp(3.9rem, 13vw, 12rem); line-height: .94; letter-spacing: -.025em }
+.blue h1 span { color: #b6d5ff }
+.silver { align-content: center; color: #15191e; background: #d7dce2 }
+.silver img { object-position: 62% center }
+.silver::before { background: linear-gradient(90deg,#d7dce2 0%,#d7dce2aa 27%,transparent 56%) }
+.silver h1 { max-width: 6ch; letter-spacing: -.06em; font-size: clamp(4rem, 10.2vw, 11rem) }
+footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem clamp(1.25rem, 6vw, 6rem); color: #c9d1da; background: #080c12 }
+[hidden] { display: none !important }
+@media (max-width: 620px) {
+  nav strong { flex-basis: 100% }
+  .hero { min-height: 74svh }
+  .silver { align-content: end }
+  .silver img { object-position: 72% center }
+  .silver::before { background: linear-gradient(0deg,#d7dce2 0%,#d7dce2df 37%,transparent 74%) }
+}
+.hero-links { display: grid; justify-items: start; gap: .65rem; margin-top: 1.5rem }
+.hero-links a { margin: 0 }
+.silver .hero-links a:hover { background: #15191e; border-color: #15191e; color: #fff; box-shadow: none }
+.screenshots { max-width: 1540px; margin: auto; padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 6vw, 6rem) }
+.screenshots h2 { margin: 0 0 1.4rem; font-size: clamp(1.6rem, 3.5vw, 3rem); text-transform: uppercase; letter-spacing: .05em }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.8rem) }
+.gallery a { display: grid; align-content: start; gap: .55rem; text-decoration: none }
+.gallery a:hover span { text-decoration: underline }
+.gallery img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #151d27; border: 1px solid #374456 }
+.gallery span { color: #d3dae2 }
+@media (max-width: 800px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.videos { max-width: 1540px; margin: auto; padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 6vw, 6rem) 0 }
+.videos h2 { margin: 0 0 1.4rem; font-size: clamp(1.6rem, 3.5vw, 3rem); text-transform: uppercase; letter-spacing: .05em }
+.video-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.8rem) }
+.video-card h3 { margin: 0 0 .65rem; font-size: clamp(1.05rem, 2vw, 1.35rem) }
+.video-frame { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; margin: 0; border: 1px solid #374456; background: #101721; color: #d3dae2 }
+.video-prelude { background: linear-gradient(#080c124d, #080c12b3), url(assets/prelude.jpg) center / cover }
+.video-remains { background: linear-gradient(#080c1255, #080c12cc), url(assets/gallery/bs2_forest_ridge_fresh_06.jpg) center / cover }
+@media (max-width: 1000px) { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 600px) { .video-grid { grid-template-columns: minmax(0, 1fr) } }
