@@ -57,3 +57,10 @@ footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wr
 @media (max-width: 600px) { .video-grid { grid-template-columns: minmax(0, 1fr) } }
 iframe.video-frame { height: auto }
 .video-link { display: inline-block; margin-top: .55rem; font-size: .9rem }
+.tool { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 4vw, 3rem); max-width: 1540px; margin: auto; padding: 0 clamp(1.25rem, 6vw, 6rem) clamp(2rem, 5vw, 5rem) }
+.tool img { display: block; width: 100%; height: auto; border: 1px solid #374456 }
+.tool h2 { margin: 0 0 .6rem; font-size: clamp(1.6rem, 3.5vw, 3rem); text-transform: uppercase; letter-spacing: .05em }
+.tool p { margin: 0 0 1rem; color: #d3dae2 }
+.tool-links a { display: inline-block; margin: 0 .6rem .6rem 0; padding: .55rem 1rem; border: 1px solid #ffab1a; color: #ffab1a; text-decoration: none; font-weight: 700 }
+.tool-links a:hover { background: #ffab1a; color: #0b0b0d }
+@media (max-width: 700px) { .tool { grid-template-columns: minmax(0, 1fr) } }
