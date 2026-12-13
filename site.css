@@ -64,3 +64,20 @@ iframe.video-frame { height: auto }
 .tool-links a { display: inline-block; margin: 0 .6rem .6rem 0; padding: .55rem 1rem; border: 1px solid #ffab1a; color: #ffab1a; text-decoration: none; font-weight: 700 }
 .tool-links a:hover { background: #ffab1a; color: #0b0b0d }
 @media (max-width: 700px) { .tool { grid-template-columns: minmax(0, 1fr) } }
+.mat-head { display: grid; justify-items: center; gap: .8rem; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 6vw, 6rem) 0; text-align: center }
+.mat-head img { width: min(420px, 80vw); height: auto }
+.mat-head p { max-width: 62ch; margin: 0; color: #d3dae2 }
+.mat-head .tool-links { margin: 0 }
+.features { display: grid; grid-auto-flow: dense; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.6rem); max-width: 1540px; margin: auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 6vw, 6rem) }
+.feature { display: flex; flex-direction: column; background: #101721; border: 1px solid #374456 }
+.feature.wide { grid-column: span 2 }
+.feature a.shot { display: block; background: #0b0f16; border-bottom: 1px solid #374456 }
+.feature img { display: block; width: 100%; height: auto }
+.feature div { padding: 1rem 1.1rem 1.2rem }
+.feature h2 { margin: 0 0 .45rem; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .04em; color: #ffab1a }
+.feature p { margin: 0; color: #d3dae2 }
+.more { max-width: 1540px; margin: auto; padding: 0 clamp(1.25rem, 6vw, 6rem) clamp(2rem, 5vw, 4rem); color: #d3dae2 }
+.more h2 { font-size: clamp(1.4rem, 3vw, 2.2rem); text-transform: uppercase; letter-spacing: .05em; color: #f5f7fa }
+.more li { margin: .35rem 0 }
+@media (max-width: 1000px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 640px) { .features { grid-template-columns: minmax(0, 1fr) } .feature.wide { grid-column: auto } }

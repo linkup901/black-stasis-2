@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What the Map Audit Tool does: checks and fixes for Source engine maps, from the making of Black Stasis 2.">
+  <title>Map Audit Tool features | Subroutine Theory</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <nav><strong>Subroutine Theory</strong><a href="index.html">Black Stasis 2</a><a href="map-audit-tool.html" aria-current="page">Map Audit Tool</a></nav>
+  <main>
+    <header class="mat-head">
+      <img src="assets/mat/logo.png" alt="Map Audit Tool" width="600" height="300">
+      <p>MAT is a free tool that checks Source engine maps and fixes what it finds. It was built during Black Stasis 2 and works on any VMF. It never changes your map in place: fixes go into review copies until you approve them.</p>
+      <p class="tool-links"><a href="downloads/source-map-audit-1.0.0.zip" download>Download 1.0.0</a> <a href="https://github.com/linkup901/source-map-audit">View on GitHub</a></p>
+    </header>
+    <section class="features" aria-label="Features">
+      <article class="feature wide">
+        <a class="shot" href="assets/mat/transition.gif"><img loading="lazy" src="assets/mat/transition.gif" alt="Animated plot switching between difference, source and destination views of two maps at their connection"></a>
+        <div><h2>Transition Sync</h2><p>Line up two maps on a shared landmark and compare the ground on both sides of a level change. Red and pink dots show where the next map sits higher or lower, green is within tolerance. Switch between the difference, source and destination views.</p></div>
+      </article>
+      <article class="feature">
+        <a class="shot" href="assets/mat/profile.png"><img loading="lazy" src="assets/mat/profile.png" alt="Cross-section graph of two terrains at one sample point"></a>
+        <div><h2>Cross-section at any point</h2><p>Click a sample to see both terrains in profile, the exact height gap, and the solid and face IDs so you can find the spot in Hammer.</p></div>
+      </article>
+      <article class="feature wide">
+        <a class="shot" href="assets/mat/nodraw.jpg"><img loading="lazy" src="assets/mat/nodraw.jpg" alt="The Exposed Nodraw Slivers page with one map reviewed"></a>
+        <div><h2>Nodraw slivers</h2><p>Finds nodraw faces that leave a thin strip exposed and writes a fixed review copy. Your original changes only after you approve it, and a verified backup is saved first.</p></div>
+      </article>
+      <article class="feature">
+        <a class="shot" href="assets/mat/integrity.jpg"><img loading="lazy" src="assets/mat/integrity.jpg" alt="Map integrity result: 306 faces, all face IDs unique"></a>
+        <div><h2>Map integrity</h2><p>Checks a saved VMF for duplicate face IDs and broken references before they cause trouble, and can write a repaired review copy.</p></div>
+      </article>
+      <article class="feature">
+        <a class="shot" href="assets/mat/luxel.jpg"><img loading="lazy" src="assets/mat/luxel.jpg" alt="Auto Luxel Scale recommendations as a report"></a>
+        <div><h2>Auto Luxel Scale</h2><p>Recommends a lightmap scale per face inside a luxel budget, keeps the scales you set by hand, and writes the result as a review copy.</p></div>
+      </article>
+      <article class="feature">
+        <a class="shot" href="assets/mat/compile.jpg"><img loading="lazy" src="assets/mat/compile.jpg" alt="Compile page with map list and Fast, Normal and Final presets"></a>
+        <div><h2>Compile</h2><p>Runs vbsp, vvis and vrad on copies in the workspace with Fast, Normal and Final presets. The BSP is copied into your game only when you ask.</p></div>
+      </article>
+      <article class="feature">
+        <a class="shot" href="assets/mat/lighting.jpg"><img loading="lazy" src="assets/mat/lighting.jpg" alt="Lighting tools: top-down lighting map, light consistency, light usage"></a>
+        <div><h2>Lighting checks</h2><p>A top-down picture of the baked lighting, checks for lights that don't match their fixtures, and a plain summary of the compile log.</p></div>
+      </article>
+      <article class="feature">
+        <a class="shot" href="assets/mat/review.jpg"><img loading="lazy" src="assets/mat/review.jpg" alt="Before and after approval station with an issue queue"></a>
+        <div><h2>Before / after review</h2><p>Put before and after screenshots side by side, approve or reject each fix, and export the feedback for the next pass.</p></div>
+      </article>
+      <article class="feature wide">
+        <a class="shot" href="assets/mat/mcp.jpg"><img loading="lazy" src="assets/mat/mcp.jpg" alt="The switch that turns AI access on, with its confirmation dialog"></a>
+        <div><h2>AI control, with an off switch</h2><p>An MCP server with 127 tools lets an AI assistant run the audits. It is off by default, one switch in the header turns it on, and it is off again every time the tool starts.</p></div>
+      </article>
+      <article class="feature">
+        <a class="shot" href="assets/mat/setup.jpg"><img loading="lazy" src="assets/mat/setup.jpg" alt="Setup page listing detected Steam libraries and folders"></a>
+        <div><h2>Setup</h2><p>Finds your Steam libraries for you. Everything that only reads a VMF works with no setup at all.</p></div>
+      </article>
+    </section>
+    <section class="more">
+      <h2>Also included</h2>
+      <ul>
+        <li><strong>Texture seams:</strong> finds visible seams between displacements that share materials, one map or batches of up to 200.</li>
+        <li><strong>Terrain tiling and Smart Seamless:</strong> spots visible texture repetition and plans scale, rotation and sewing fixes.</li>
+        <li><strong>Ground scan:</strong> finds props that float above or sink into the ground.</li>
+        <li><strong>Fog, edicts, models and audio:</strong> fog and visibility planning, entity budget counts, overlapping or duplicate props, and sound checks. These need your game folder set up.</li>
+      </ul>
+      <p>The pictures on this page show the tool running on its own small test maps.</p>
+    </section>
+  </main>
+  <footer><span>Subroutine Theory</span></footer>
+</body>
+</html>
