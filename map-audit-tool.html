@@ -28,6 +28,14 @@
         <a class="shot" href="assets/mat/nodraw.jpg"><img loading="lazy" src="assets/mat/nodraw.jpg" alt="The Exposed Nodraw Slivers page with one map reviewed"></a>
         <div><h2>Nodraw slivers</h2><p>Finds nodraw faces that leave a thin strip exposed and writes a fixed review copy. Your original changes only after you approve it, and a verified backup is saved first.</p></div>
       </article>
+      <article class="feature wide">
+        <a class="shot" href="assets/mat/ground.jpg"><img loading="lazy" src="assets/mat/ground.jpg" alt="Test map in the Hammer Pro 3D view: props as blue boxes, some floating above and some sunk into a slab"></a>
+        <div><h2>Ground scan</h2><p>Finds props that float above the ground or sink into it. This test map, shown in Hammer Pro, has 23 props placed at different heights; the scan lists each one with how far off it is.</p></div>
+      </article>
+      <article class="feature">
+        <a class="shot" href="assets/mat/fog.jpg"><img loading="lazy" src="assets/mat/fog.jpg" alt="Fog audit result: 1 fog controller, 1 sky camera, 11 static props, 4 observations"></a>
+        <div><h2>Fog and visibility</h2><p>Reads the fog controllers, the sky camera and far props, points out mismatches, and plans fog changes into a test copy.</p></div>
+      </article>
       <article class="feature">
         <a class="shot" href="assets/mat/integrity.jpg"><img loading="lazy" src="assets/mat/integrity.jpg" alt="Map integrity result: 306 faces, all face IDs unique"></a>
         <div><h2>Map integrity</h2><p>Checks a saved VMF for duplicate face IDs and broken references before they cause trouble, and can write a repaired review copy.</p></div>
@@ -62,8 +70,7 @@
       <ul>
         <li><strong>Texture seams:</strong> finds visible seams between displacements that share materials, one map or batches of up to 200.</li>
         <li><strong>Terrain tiling and Smart Seamless:</strong> spots visible texture repetition and plans scale, rotation and sewing fixes.</li>
-        <li><strong>Ground scan:</strong> finds props that float above or sink into the ground.</li>
-        <li><strong>Fog, edicts, models and audio:</strong> fog and visibility planning, entity budget counts, overlapping or duplicate props, and sound checks. These need your game folder set up.</li>
+        <li><strong>Edicts, models and audio:</strong> entity budget counts, overlapping or duplicate props, and sound checks. These need your game folder set up.</li>
       </ul>
       <p>The pictures on this page show the tool running on its own small test maps.</p>
     </section>
