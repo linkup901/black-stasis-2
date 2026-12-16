@@ -32,13 +32,27 @@ footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wr
 [hidden] { display: none !important }
 @media (max-width: 620px) {
   nav strong { flex-basis: 100% }
-  .hero { min-height: 74svh }
-  .silver { align-content: end }
-  .silver img { object-position: 72% center }
-  .silver::before { background: linear-gradient(0deg,#d7dce2 0%,#d7dce2df 37%,transparent 74%) }
+  .hero.silver { min-height: 0; padding: 2rem 0 1.5rem; text-align: center }
+  .hero.silver h1 { max-width: none; font-size: 13vw }
+  .hero.silver p { font-size: 3vw; margin-top: .7rem; letter-spacing: .09em }
+  .hero.silver img { position: static; order: 1; height: 87vw; object-position: 100% center; mask-image: linear-gradient(transparent, black 24%, black 84%, transparent) }
+  .hero.silver::before { background: none }
+  .silver .hero-links { order: 2; display: grid; grid-template-columns: repeat(2,1fr); margin: .6rem 1rem 0; gap: .5rem; align-items: stretch }
+  .silver .hero-links a { display: grid; place-items: center; min-height: 48px; padding: .65rem .4rem; font-size: .94rem; line-height: 1.2; text-wrap: balance }
 }
 .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: 1.5rem }
 .hero-links a { margin: 0 }
+html:has(#viewer[open]) { overflow: hidden }
+#viewer { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; background: #070a0e; color: white }
+#viewer img { display: block; width: 100%; height: 100%; object-fit: contain }
+#viewer button, #viewer span { position: absolute; background: #080c12bf; color: white; border: none }
+#viewer button { top: 50%; transform: translateY(-50%); width: 48px; height: 72px; cursor: pointer; font: 42px/1 Arial }
+#viewer button:hover { background: #28313d }
+#viewer button:focus-visible { outline: 2px solid white; outline-offset: -3px }
+#viewer button:first-of-type { top: 8px; right: 8px; height: 48px; transform: none; font-size: 32px }
+#viewer button:nth-of-type(2) { left: 0 }
+#viewer button:last-of-type { right: 0 }
+#viewer span { bottom: 1rem; left: 50%; transform: translateX(-50%); padding: .4rem .8rem; width: max-content; max-width: 90%; text-align: center }
 .silver .hero-links a { background: rgb(242 245 248 / 82%); color: #15191e }
 .silver .hero-links a:hover { background: #15191e; border-color: #15191e; color: #fff; box-shadow: none }
 .screenshots { max-width: 1540px; margin: auto; padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 6vw, 6rem) }

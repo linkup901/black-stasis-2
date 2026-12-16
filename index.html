@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Black Stasis 2 is a single-player horror mod for Half-Life 2 by Subroutine Theory.">
   <title>Black Stasis 2 | Subroutine Theory</title>
-  <link rel="stylesheet" href="site.css?v=offwhite-1">
+  <link rel="stylesheet" href="site.css?v=viewer-1">
 </head>
 <body>
   <main>
@@ -102,5 +102,48 @@
     </section>
   </main>
   <footer><span>Subroutine Theory</span></footer>
+  <dialog id="viewer" aria-label="Screenshot viewer">
+    <img alt="">
+    <button aria-label="Close" autofocus>×</button>
+    <button aria-label="Previous screenshot">‹</button>
+    <button aria-label="Next screenshot">›</button>
+    <span aria-live="polite"></span>
+  </dialog>
+  <script>
+    const viewer = document.querySelector('#viewer');
+    const shots = document.querySelectorAll('.gallery a');
+    const [dismiss, previous, next] = viewer.querySelectorAll('button');
+    let current;
+    function show(index) {
+      current = (index + shots.length) % shots.length;
+      const shot = shots[current];
+      viewer.querySelector('img').src = shot.href;
+      viewer.querySelector('span').textContent =
+        shot.textContent.trim() + '  ·  ' + (current + 1) + ' / ' + shots.length;
+    }
+    shots.forEach((shot, index) => shot.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+      event.preventDefault();
+      show(index);
+      viewer.showModal();
+    }));
+    dismiss.onclick = () => viewer.close();
+    previous.onclick = () => show(current - 1);
+    next.onclick = () => show(current + 1);
+    viewer.onkeydown = event => {
+      if (event.key === 'ArrowLeft') previous.click();
+      if (event.key === 'ArrowRight') next.click();
+    };
+    let start;
+    viewer.ontouchstart = event => start = event.touches.length === 1 ? event.touches[0] : null;
+    viewer.ontouchend = event => {
+      if (!start) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > Math.max(50, Math.abs(end.clientY - start.clientY))) {
+        show(current - Math.sign(dx));
+      }
+    };
+  </script>
 </body>
 </html>
