@@ -37,7 +37,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wr
   .silver img { object-position: 72% center }
   .silver::before { background: linear-gradient(0deg,#d7dce2 0%,#d7dce2df 37%,transparent 74%) }
 }
-.hero-links { display: grid; justify-items: start; gap: .65rem; margin-top: 1.5rem }
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: 1.5rem }
 .hero-links a { margin: 0 }
 .silver .hero-links a:hover { background: #15191e; border-color: #15191e; color: #fff; box-shadow: none }
 .screenshots { max-width: 1540px; margin: auto; padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 6vw, 6rem) }
