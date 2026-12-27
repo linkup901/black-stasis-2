@@ -54,6 +54,8 @@ html:has(#viewer[open]) { overflow: hidden }
 #viewer button:last-of-type { right: 0 }
 #viewer span { bottom: 1rem; left: 50%; transform: translateX(-50%); padding: .4rem .8rem; width: max-content; max-width: 90%; text-align: center }
 .silver .hero-links a { background: rgb(242 245 248 / 82%); color: #15191e }
+.silver .hero-links .playtest { grid-column: 1 / -1; background: #15191e; border-color: #15191e; color: #fff }
+.silver .hero-links .playtest:hover { background: #374456 }
 .silver .hero-links a:hover { background: #15191e; border-color: #15191e; color: #fff; box-shadow: none }
 .screenshots { max-width: 1540px; margin: auto; padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 6vw, 6rem) }
 .screenshots h2 { margin: 0 0 1.4rem; font-size: clamp(1.6rem, 3.5vw, 3rem); text-transform: uppercase; letter-spacing: .05em }
